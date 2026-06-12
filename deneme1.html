@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Küçük Bir Soru 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffd6e7,#ffc4db,#ffeaf3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    border-radius:28px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h1{
+    color:#d63384;
+    line-height:1.6;
+    font-size:1.45rem;
+}
+
+.buttons{
+    position:relative;
+    height:220px;
+    margin-top:35px;
+}
+
+button{
+    border:none;
+    border-radius:999px;
+    padding:15px 30px;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:.25s;
+    user-select:none;
+}
+
+#yesBtn{
+    background:#ff4f8b;
+    color:white;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(255,79,139,.4);
+}
+
+#yesBtn:active{
+    transform:scale(.96);
+}
+
+#noBtn{
+    position:absolute;
+    background:white;
+    color:#666;
+    left:50%;
+    top:90px;
+    transform:translateX(-50%);
+    box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+
+#result{
+    display:none;
+    margin-top:25px;
+}
+
+#result h2{
+    color:#d63384;
+    margin-bottom:15px;
+}
+
+#result p{
+    color:#7a2953;
+    line-height:1.8;
+}
+
+.emoji{
+    position:fixed;
+    top:-50px;
+    font-size:32px;
+    pointer-events:none;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>
+🌸 Barmen olsam da sizinle konuşmaya devam etme lütfunu bana bahşeder misiniz? 🌸
+</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Evet 💖</button>
+    <button id="noBtn">Hayır 🙈</button>
+</div>
+
+<div id="result">
+    <h2>💐 Çok Teşekkür Ederim 💐</h2>
+
+    <p>
+        Cevabınız beni gerçekten mutlu etti. 🌷<br><br>
+
+        Sizinle sohbet etmek çok keyifli.
+        Umarım birbirimizi daha güzel tanımaya devam ederiz. 💖✨
+    </p>
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+const area = document.querySelector(".buttons");
+
+let escapeCount = 0;
+
+const texts = [
+"🥺 Emin misiniz?",
+"🌸 Tekrar düşünün",
+"🙈 Yaklaşmayın",
+"😇 Olmaz ki",
+"💖 Diğer buton daha güzel",
+"✨ Vazgeçtim ben"
+];
+
+function escapeButton(){
+
+    escapeCount++;
+
+    const maxX = area.clientWidth - noBtn.offsetWidth;
+    const maxY = area.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = "none";
+
+    if(escapeCount <= texts.length){
+        noBtn.innerText = texts[escapeCount-1];
+    }
+
+    const scale = Math.max(0.25, 1 - escapeCount * 0.12);
+
+    noBtn.style.scale = scale;
+
+    if(escapeCount >= 6){
+
+        noBtn.style.transition = "all .5s";
+
+        noBtn.style.opacity = "0";
+        noBtn.style.scale = "0";
+
+        setTimeout(()=>{
+            noBtn.remove();
+
+            yesBtn.style.transform = "scale(1.25)";
+            yesBtn.innerHTML = "💖 Evet 💖";
+        },500);
+    }
+}
+
+noBtn.addEventListener("touchstart",(e)=>{
+    e.preventDefault();
+    escapeButton();
+});
+
+noBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+    escapeButton();
+});
+
+yesBtn.addEventListener("click",()=>{
+
+    document.querySelector(".buttons").style.display="none";
+    result.style.display="block";
+
+    const emojis=[
+    "💖","💕","💗","💘",
+    "🌸","🌷","🌹","🌺",
+    "💐","✨","🥰"
+    ];
+
+    setInterval(()=>{
+
+        const emoji=document.createElement("div");
+
+        emoji.className="emoji";
+        emoji.innerText=
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        emoji.style.left=Math.random()*100+"vw";
+        emoji.style.animationDuration=
+        (Math.random()*3+3)+"s";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(()=>{
+            emoji.remove();
+        },6000);
+
+    },100);
+});
+
+</script>
+
+</body>
+</html>
